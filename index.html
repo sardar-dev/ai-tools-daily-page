@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Primary SEO -->
+<title>The AI Updates — Daily AI Tools & News Digest on Telegram</title>
+<meta name="description" content="A daily-updated Telegram channel summarizing the newest AI tools, launches, and breakthroughs — condensed into a 30-second read, twice a day.">
+<meta name="keywords" content="AI tools, AI news, artificial intelligence daily digest, AI Telegram channel, new AI tools 2026, AI automation news, best AI tools daily, the AI updates">
+<link rel="canonical" href="https://sardar-dev.github.io/ai-tools-daily-page/">
+
+<!-- Open Graph -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="The AI Updates — Daily AI Tools & News Digest">
+<meta property="og:description" content="New AI tools and breakthroughs, summarized daily. Join the feed on Telegram.">
+<meta property="og:url" content="https://sardar-dev.github.io/ai-tools-daily-page/">
+<meta property="og:site_name" content="The AI Updates">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The AI Updates — Daily AI Tools & News Digest">
+<meta name="twitter:description" content="New AI tools and breakthroughs, summarized daily. Join the feed on Telegram.">
+
+<!-- Structured data -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "The AI Updates",
+  "url": "https://sardar-dev.github.io/ai-tools-daily-page/",
+  "description": "A daily-updated Telegram channel summarizing the newest AI tools, launches, and breakthroughs.",
+  "publisher": {
+    "@type": "Organization",
+    "name": "The AI Updates",
+    "sameAs": ["https://t.me/theaiupdates"]
+  }
+}
+</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --bg: #14110D;
+    --panel: #1E1912;
+    --panel-line: #2E2718;
+    --amber: #FFB000;
+    --amber-dim: #C98A00;
+    --text: #F2ECDD;
+    --text-muted: #A69A82;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', sans-serif;
+    line-height: 1.5;
+    overflow-x: hidden;
+  }
+
+  .display { font-family: 'Space Grotesk', sans-serif; }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+
+  a { color: inherit; text-decoration: none; }
+
+  /* subtle scanline texture */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    background: repeating-linear-gradient(
+      to bottom,
+      rgba(255,176,0,0.015) 0px,
+      rgba(255,176,0,0.015) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+    z-index: 1;
+  }
+
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 0 24px;
+  }
+
+  /* ---- Header / Hero ---- */
+  header {
+    padding: 64px 0 40px;
+  }
+
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    color: var(--amber);
+    letter-spacing: 0.08em;
+    margin-bottom: 28px;
+  }
+
+  .eyebrow::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 8px var(--amber);
+    animation: pulse 1.8s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  h1 span { color: var(--amber); }
+
+  .sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 480px;
+    margin-bottom: 36px;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--amber);
+    color: #14110D;
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 15px;
+    padding: 14px 24px;
+    border-radius: 6px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .cta:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 176, 0, 0.25);
+  }
+
+  .cta-meta {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-family: 'IBM Plex Mono', monospace;
+  }
+
+  /* ---- Ticker (signature element) ---- */
+  .ticker-outer {
+    border-top: 1px solid var(--panel-line);
+    border-bottom: 1px solid var(--panel-line);
+    background: var(--panel);
+    overflow: hidden;
+    white-space: nowrap;
+    position: relative;
+    z-index: 2;
+  }
+
+  .ticker-track {
+    display: inline-flex;
+    animation: scroll 32s linear infinite;
+    padding: 14px 0;
+  }
+
+  .ticker-track span {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 0 28px;
+    border-right: 1px solid var(--panel-line);
+  }
+
+  .ticker-track span::before {
+    content: "▸ ";
+    color: var(--amber);
+  }
+
+  @keyframes scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ---- Log sections ---- */
+  section {
+    padding: 56px 0;
+    border-bottom: 1px solid var(--panel-line);
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--amber-dim);
+    letter-spacing: 0.1em;
+    margin-bottom: 20px;
+  }
+
+  .log-entry {
+    display: flex;
+    gap: 20px;
+    padding: 18px 0;
+    border-top: 1px solid var(--panel-line);
+  }
+
+  .log-entry:first-of-type { border-top: none; }
+
+  .log-index {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--amber);
+    min-width: 32px;
+    padding-top: 2px;
+  }
+
+  .log-body h3 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+
+  .log-body p {
+    font-size: 14.5px;
+    color: var(--text-muted);
+  }
+
+  /* ---- Sample post preview ---- */
+  .post-card {
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 10px;
+    padding: 24px;
+    margin-top: 24px;
+  }
+
+  .post-card .post-head {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    margin-bottom: 16px;
+    color: var(--amber);
+  }
+
+  .post-item { margin-bottom: 16px; }
+  .post-item:last-child { margin-bottom: 0; }
+
+  .post-item .tool-name {
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .post-item ul {
+    list-style: none;
+    padding-left: 0;
+  }
+
+  .post-item li {
+    font-size: 13.5px;
+    color: var(--text-muted);
+    padding-left: 14px;
+    position: relative;
+    margin-bottom: 2px;
+  }
+
+  .post-item li::before {
+    content: "•";
+    color: var(--amber-dim);
+    position: absolute;
+    left: 0;
+  }
+
+  /* ---- Footer ---- */
+  footer {
+    padding: 40px 0 64px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+
+  footer .mono {
+    font-size: 12px;
+    color: var(--text-muted);
+  }
+
+  footer a {
+    font-size: 13px;
+    color: var(--amber);
+  }
+
+  @media (max-width: 560px) {
+    .log-entry { gap: 14px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="ticker-outer">
+  <div class="ticker-track mono" id="ticker">
+    <span>New coding assistant launches multi-file autonomous refactors</span>
+    <span>Open-weight model matches frontier reasoning benchmarks</span>
+    <span>Voice agent stack ships low-latency multilingual support</span>
+    <span>Notion AI rolls out long-document auto-summarize</span>
+    <span>New coding assistant launches multi-file autonomous refactors</span>
+    <span>Open-weight model matches frontier reasoning benchmarks</span>
+    <span>Voice agent stack ships low-latency multilingual support</span>
+    <span>Notion AI rolls out long-document auto-summarize</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <header>
+    <div class="eyebrow mono">LIVE FEED · UPDATED TWICE DAILY</div>
+    <h1 class="display">Daily AI tools,<br><span>summarized in 30 seconds.</span></h1>
+    <p class="sub">A running log of new AI tools, launches, and breakthroughs — read every morning and every night, no scrolling required.</p>
+    <div class="cta-row">
+      <a class="cta" href="https://t.me/theaiupdates" target="_blank" rel="noopener">
+        Join on Telegram →
+      </a>
+      <span class="cta-meta">free · no signup · 2 posts / day</span>
+    </div>
+  </header>
+
+  <section>
+    <div class="section-label mono">// HOW IT WORKS</div>
+    <div class="log-entry">
+      <div class="log-index mono">01</div>
+      <div class="log-body">
+        <h3 class="display">Sources scanned automatically</h3>
+        <p>Every cycle pulls fresh coverage from AI-focused outlets and research blogs.</p>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-index mono">02</div>
+      <div class="log-body">
+        <h3 class="display">Full articles read, not just headlines</h3>
+        <p>Each piece is read in full and condensed to what actually matters — no fluff.</p>
+      </div>
+    </div>
+    <div class="log-entry">
+      <div class="log-index mono">03</div>
+      <div class="log-body">
+        <h3 class="display">Delivered twice a day</h3>
+        <p>A short digest lands in the channel morning and night. That's the whole habit.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="section-label mono">// SAMPLE ENTRY</div>
+    <div class="post-card">
+      <div class="post-head">🤖⚡ AI TOOLS UPDATE</div>
+      <div class="post-item">
+        <div class="tool-name">CodePilot X</div>
+        <ul>
+          <li>Handles multi-file refactors autonomously</li>
+          <li>Free tier: 500 requests/month</li>
+        </ul>
+      </div>
+      <div class="post-item">
+        <div class="tool-name">OpenWeights-7B</div>
+        <ul>
+          <li>Beats prior benchmark on reasoning by 4%</li>
+          <li>Fully open, commercial use allowed</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="mono">THE AI UPDATES © 2026</div>
+    <a href="https://t.me/theaiupdates" target="_blank" rel="noopener">t.me/theaiupdates →</a>
+  </footer>
+
+</div>
+
+</body>
+</html>
