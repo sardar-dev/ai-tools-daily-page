@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sardar-dev.github.io/ai-tools-daily-page/sitemap.xml

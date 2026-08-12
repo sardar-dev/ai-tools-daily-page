@@ -1,0 +1,12 @@
+{
+  "name": "The AI Updates",
+  "short_name": "AI Updates",
+  "description": "Daily AI tools and news, summarized twice a day.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#14110D",
+  "theme_color": "#14110D",
+  "icons": [
+    { "src": "favicon.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
